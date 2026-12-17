@@ -48,7 +48,9 @@ public class ReportPrinter {
         Statistics statistics = result.statistics();
 
         report.append(System.lineSeparator())
-                .append("Файл: ").append(result.file()).append(System.lineSeparator());
+                .append("Файл: ").append(result.file()).append(System.lineSeparator())
+                .append("Пропущено некорректных записей: ").append(statistics.invalidRecords())
+                .append(System.lineSeparator());
         appendDuplicates(report, statistics.duplicates());
         appendFloors(report, statistics.floorsByCity());
         report.append(System.lineSeparator())

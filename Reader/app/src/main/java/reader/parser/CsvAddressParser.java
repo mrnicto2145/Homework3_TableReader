@@ -6,7 +6,6 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.function.Consumer;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
@@ -40,13 +39,15 @@ public class CsvAddressParser implements AddressParser {
             .get();
 
     @Override
-    public void parse(Path file, Consumer<Address> consumer) throws AddressParseException {
+    public void parse(Path file, AddressHandler handler) throws AddressParseException {
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
              CSVParser parser = FORMAT.parse(reader)) {
             for (CSVRecord csvRecord : parser) {
                 Address address = toAddress(csvRecord);
                 if (address != null) {
-                    consumer.accept(address);
+                    handler.onAddress(address);
+                } else {
+                    handler.onInvalidRecord();
                 }
             }
         } catch (IOException | UncheckedIOException e) {

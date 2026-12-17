@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.function.Consumer;
 
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamConstants;
@@ -43,7 +42,7 @@ public class XmlAddressParser implements AddressParser {
     }
 
     @Override
-    public void parse(Path file, Consumer<Address> consumer) throws AddressParseException {
+    public void parse(Path file, AddressHandler handler) throws AddressParseException {
         try (InputStream input = new BufferedInputStream(Files.newInputStream(file))) {
             XMLStreamReader reader = factory.createXMLStreamReader(input);
             try {
@@ -52,7 +51,9 @@ public class XmlAddressParser implements AddressParser {
                             && ITEM.equals(reader.getLocalName())) {
                         Address address = toAddress(reader);
                         if (address != null) {
-                            consumer.accept(address);
+                            handler.onAddress(address);
+                        } else {
+                            handler.onInvalidRecord();
                         }
                     }
                 }
