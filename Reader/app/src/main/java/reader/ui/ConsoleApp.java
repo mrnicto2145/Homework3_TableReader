@@ -99,13 +99,27 @@ public class ConsoleApp {
         } catch (UnsupportedFormatException e) {
             out.println(e.getMessage());
         } catch (AddressParseException e) {
-            out.println(e.getMessage() + " (" + e.getCause().getMessage() + ")");
+            out.println(describe(e));
         } catch (OutOfMemoryError e) {
             out.println("Недостаточно памяти для обработки файла. "
                     + "Попробуйте увеличить размер кучи JVM (-Xmx).");
         } catch (RuntimeException e) {
             out.println("Непредвиденная ошибка: " + e);
         }
+    }
+
+    /**
+     * Builds a message for a parse error, adding the reason when it is known.
+     *
+     * @param e parse error
+     * @return text for the user
+     */
+    private static String describe(AddressParseException e) {
+        Throwable cause = e.getCause();
+        if (cause == null || cause.getMessage() == null) {
+            return e.getMessage();
+        }
+        return e.getMessage() + " (" + cause.getMessage() + ")";
     }
 
     /**
