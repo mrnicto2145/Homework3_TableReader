@@ -3,7 +3,7 @@ Reader/.gradle
 
 # Ignore Gradle build output directory
 Reader/build
-
+Reader/app/build
 # Ignore Kotlin plugin data
 Reader/.kotlin
 
